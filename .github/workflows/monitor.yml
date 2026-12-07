@@ -2,8 +2,8 @@ name: GitHub Actions Workflow Monitor
 
 on:
   schedule:
-    # Har 15 daqiqada bir marta avtomatik tekshiradi
-    - cron: '*/15 * * * *'
+    # Har 5 daqiqada bir marta avtomatik tekshiradi
+    - cron: '*/5 * * * *'
   # GitHub panelidan qo'lda "Run workflow" bosib tekshirish imkoniyati
   workflow_dispatch:
 
