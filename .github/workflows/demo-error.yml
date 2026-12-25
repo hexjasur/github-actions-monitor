@@ -1,0 +1,19 @@
+name: Demo xato
+
+# Monitorni sinash uchun, faqat qo'lda ishga tushadi
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Tekshiruv
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Kutubxonalarni o'rnatish
+        run: pip install -r requirement.txt
+      - name: Modullarni import qilish
+        run: python -c "import main, ai"

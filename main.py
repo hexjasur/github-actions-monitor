@@ -181,7 +181,8 @@ def run_agent():
             runs_res = requests.get(runs_url, headers=headers, timeout=15)
             if runs_res.status_code != 200:
                 continue
-            runs_data = runs_res.json().get("workflow_runs", [])
+            own_run = os.getenv("GITHUB_RUN_ID", "")
+            runs_data = [r for r in runs_res.json().get("workflow_runs", []) if str(r["id"]) != own_run]
         except Exception:
             continue
 
@@ -215,6 +216,7 @@ def run_agent():
             if failed or (conclusion == "success" and NOTIFY_ON_SUCCESS):
                 failed_step = get_failed_step_details(repo_full_name, run_id) if failed else ""
                 analysis = analyze_run(repo_full_name, latest_run, headers)
+                print(f"[AI] tahlil {'tayyor' if analysis else 'olinmadi'}")
                 print(f"{'Xatolik' if failed else 'Muvaffaqiyatli run'}: {label}")
                 if not send_telegram(build_message(repo_full_name, latest_run, failed_step, analysis)):
                     # Yuborilmadi: holatni saqlamaymiz, keyingi safar qayta urinamiz
