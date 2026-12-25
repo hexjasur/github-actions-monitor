@@ -6,8 +6,9 @@ Ushbu agent sizning GitHub hisobingizdagi barcha repolarni (shaxsiy va ommaviy) 
 
 ## 📁 Loyiha tarkibi
 - `main.py` — Agentning asosiy kodi (GitHub API, Gemini AI va Telegram bilan ishlaydi).
+- `ai.py` — Job loglarini yig'ib Gemini orqali tahlil qiladi (sabab, dalil, yechim).
 - `.env.example` — Kalitlar va konfiguratsiyalar namunasi.
-- `requirements.txt` — Kerakli kutubxonalar (`requests`, `google-genai`, `python-dotenv`).
+- `requirements.txt` — Kerakli kutubxonalar (`requests`, `python-dotenv`).
 - `.github/workflows/monitor.yml` — Loyihani 24/7 bepul GitHub Actions orqali yurgazish ssenariysi.
 
 ---
@@ -58,6 +59,16 @@ Ushbu agent sizning GitHub hisobingizdagi barcha repolarni (shaxsiy va ommaviy) 
 
 ---
 
+### Bitta repo'ni qo'lda tahlil qilish
+```bash
+python main.py --analyze owner/repo          # natija terminalga chiqadi
+python main.py --analyze owner/repo --send   # Telegramga ham yuboradi
+```
+
+> ⚠️ AI tahlili uchun job loglarining bir qismi Google Gemini API'ga yuboriladi (private repolarniki ham). Tokenga o'xshash qiymatlar oldindan yashiriladi, lekin bu to'liq kafolat emas. Istamasangiz `GEMINI_API_KEY` ni qo'ymang.
+
+---
+
 ## ☁️ 2-Usul: Kompyuterni yoqmasdan, 24/7 Bepul ishlatish (GitHub Actions orqali)
 
 Agar ushbu agent 24/7 davomida avtomatik ishlab turishini xohlasangiz:
@@ -70,4 +81,4 @@ Agar ushbu agent 24/7 davomida avtomatik ishlab turishini xohlasangiz:
    - `TELEGRAM_BOT_TOKEN` — Telegram bot tokeni.
    - `TELEGRAM_CHAT_ID` — Telegram Chat ID raqamingiz.
    - `GEMINI_API_KEY` — Google Gemini API kaliti (agar kerak bo'lsa).
-5. Bo'ldi! `.github/workflows/monitor.yml` har 15 daqiqada avtomatik ishlab, Telegramingizga yangi xato yoki natijalar haqida xabar berib turadi.
+5. Bo'ldi! `.github/workflows/monitor.yml` har 5 daqiqada avtomatik ishlab, Telegramingizga yangi xato yoki natijalar haqida xabar berib turadi.
