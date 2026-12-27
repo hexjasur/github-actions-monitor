@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 424" width="770" height="424" role="img" aria-label="O&#x27;rnatishning besh qadami" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<title>O&#x27;rnatishning besh qadami</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9198a1"/></marker></defs>
+<rect width="770" height="424" rx="14" fill="#0d1117"/>
+<text x="30" y="40" font-size="20" fill="#e6edf3" font-weight="700" text-anchor="start">O&#x27;rnatish: 5 qadam</text>
+<rect x="90" y="66" width="650" height="54" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="52" cy="93" r="18" fill="#4493f8"/>
+<text x="52" y="99" font-size="16" fill="#0d1117" font-weight="700" text-anchor="middle">1</text>
+<text x="110" y="89" font-size="15" fill="#e6edf3" font-weight="700" text-anchor="start">Kalitlarni oling</text>
+<text x="110" y="109" font-size="12.5" fill="#9198a1" font-weight="400" text-anchor="start">GitHub token, Telegram, Gemini</text>
+<line x1="52" y1="113" x2="52" y2="134" stroke="#9198a1" stroke-width="2" marker-end="url(#a)"/>
+<rect x="90" y="136" width="650" height="54" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="52" cy="163" r="18" fill="#3fb950"/>
+<text x="52" y="169" font-size="16" fill="#0d1117" font-weight="700" text-anchor="middle">2</text>
+<text x="110" y="159" font-size="15" fill="#e6edf3" font-weight="700" text-anchor="start">Vercel&#x27;ga import qiling</text>
+<text x="110" y="179" font-size="12.5" fill="#9198a1" font-weight="400" text-anchor="start">Framework: Other, so&#x27;ng Environment Variables</text>
+<line x1="52" y1="183" x2="52" y2="204" stroke="#9198a1" stroke-width="2" marker-end="url(#a)"/>
+<rect x="90" y="206" width="650" height="54" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="52" cy="233" r="18" fill="#3fb950"/>
+<text x="52" y="239" font-size="16" fill="#0d1117" font-weight="700" text-anchor="middle">3</text>
+<text x="110" y="229" font-size="15" fill="#e6edf3" font-weight="700" text-anchor="start">Manzilni tekshiring</text>
+<text x="110" y="249" font-size="12.5" fill="#9198a1" font-weight="400" text-anchor="start">/api/webhook sahifasi ok qaytaradi</text>
+<line x1="52" y1="253" x2="52" y2="274" stroke="#9198a1" stroke-width="2" marker-end="url(#a)"/>
+<rect x="90" y="276" width="650" height="54" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="52" cy="303" r="18" fill="#ab7df8"/>
+<text x="52" y="309" font-size="16" fill="#0d1117" font-weight="700" text-anchor="middle">4</text>
+<text x="110" y="299" font-size="15" fill="#e6edf3" font-weight="700" text-anchor="start">GitHub App yarating</text>
+<text x="110" y="319" font-size="12.5" fill="#9198a1" font-weight="400" text-anchor="start">Webhook URL, secret, Actions: Read-only, Workflow run</text>
+<line x1="52" y1="323" x2="52" y2="344" stroke="#9198a1" stroke-width="2" marker-end="url(#a)"/>
+<rect x="90" y="346" width="650" height="54" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="52" cy="373" r="18" fill="#ab7df8"/>
+<text x="52" y="379" font-size="16" fill="#0d1117" font-weight="700" text-anchor="middle">5</text>
+<text x="110" y="369" font-size="15" fill="#e6edf3" font-weight="700" text-anchor="start">App&#x27;ni o&#x27;rnating</text>
+<text x="110" y="389" font-size="12.5" fill="#9198a1" font-weight="400" text-anchor="start">Install App, so&#x27;ng All repositories</text>
+</svg>

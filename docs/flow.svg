@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 360" width="770" height="360" role="img" aria-label="GitHub Actions xatosi GitHub App va Vercel orqali Telegramga yetib boradi" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<title>GitHub Actions xatosi GitHub App va Vercel orqali Telegramga yetib boradi</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9198a1"/></marker></defs>
+<rect width="770" height="360" rx="14" fill="#0d1117"/>
+<text x="30" y="40" font-size="20" fill="#e6edf3" font-weight="700" text-anchor="start">Qanday ishlaydi</text>
+<rect x="30" y="70" width="190" height="100" rx="10" fill="#161b22" stroke="#4493f8" stroke-width="1.5"/>
+<text x="125.0" y="104" font-size="16" fill="#4493f8" font-weight="700" text-anchor="middle">1. GitHub Actions</text>
+<text x="125.0" y="130" font-size="12.5" fill="#9198a1" font-weight="400" text-anchor="middle">Run yakunlandi:</text>
+<text x="125.0" y="149" font-size="12.5" fill="#9198a1" font-weight="400" text-anchor="middle">failure / timed_out</text>
+<rect x="290" y="70" width="190" height="100" rx="10" fill="#161b22" stroke="#ab7df8" stroke-width="1.5"/>
+<text x="385.0" y="104" font-size="16" fill="#ab7df8" font-weight="700" text-anchor="middle">2. GitHub App</text>
+<text x="385.0" y="130" font-size="12.5" fill="#9198a1" font-weight="400" text-anchor="middle">workflow_run hodisasi</text>
+<text x="385.0" y="149" font-size="12.5" fill="#9198a1" font-weight="400" text-anchor="middle">imzo bilan yuboriladi</text>
+<rect x="550" y="70" width="190" height="100" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+<text x="645.0" y="104" font-size="16" fill="#3fb950" font-weight="700" text-anchor="middle">3. Vercel</text>
+<text x="645.0" y="130" font-size="12.5" fill="#9198a1" font-weight="400" text-anchor="middle">api/webhook.py</text>
+<text x="645.0" y="149" font-size="12.5" fill="#9198a1" font-weight="400" text-anchor="middle">imzoni tekshiradi</text>
+<line x1="222" y1="120" x2="286" y2="120" stroke="#9198a1" stroke-width="2" marker-end="url(#a)"/>
+<line x1="482" y1="120" x2="546" y2="120" stroke="#9198a1" stroke-width="2" marker-end="url(#a)"/>
+<rect x="550" y="230" width="190" height="100" rx="10" fill="#161b22" stroke="#d29922" stroke-width="1.5"/>
+<text x="645.0" y="264" font-size="16" fill="#d29922" font-weight="700" text-anchor="middle">Gemini AI</text>
+<text x="645.0" y="290" font-size="12.5" fill="#9198a1" font-weight="400" text-anchor="middle">job loglarini o&#x27;qib,</text>
+<text x="645.0" y="309" font-size="12.5" fill="#9198a1" font-weight="400" text-anchor="middle">sababni topadi</text>
+<rect x="30" y="230" width="450" height="100" rx="10" fill="#161b22" stroke="#f85149" stroke-width="1.5"/>
+<text x="255.0" y="264" font-size="16" fill="#f85149" font-weight="700" text-anchor="middle">Telegram</text>
+<text x="255.0" y="290" font-size="12.5" fill="#9198a1" font-weight="400" text-anchor="middle">4a. Darhol: xato haqida xabar</text>
+<text x="255.0" y="309" font-size="12.5" fill="#9198a1" font-weight="400" text-anchor="middle">4b. Keyinroq: AI tahlili (sabab, dalil, yechim)</text>
+<line x1="645" y1="172" x2="645" y2="226" stroke="#9198a1" stroke-width="2" marker-end="url(#a)"/>
+<line x1="600" y1="172" x2="484" y2="236" stroke="#9198a1" stroke-width="2" marker-end="url(#a)"/>
+<line x1="548" y1="290" x2="484" y2="290" stroke="#9198a1" stroke-width="2" marker-end="url(#a)"/>
+</svg>

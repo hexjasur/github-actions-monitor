@@ -1,143 +1,105 @@
 # 🤖 GitHub Actions Workflow Monitor
 
-GitHub hisobingizdagi repolarning workflow'larini kuzatadi. Biror workflow yiqilsa, **Gemini AI job loglarini o'qib sababini tushuntiradi** va natijani Telegram botingizga yuboradi.
+GitHub Actions'da workflow yiqilsa, **Telegram'ga darhol xabar keladi**. Keyin Gemini AI job loglarini o'qib, **sabab**, **dalil** va **yechim**ni yuboradi.
+
+<p align="center"><img src="docs/flow.svg" alt="GitHub Actions xatosi GitHub App va Vercel orqali Telegramga yetib boradi" width="770"></p>
 
 ## ✨ Imkoniyatlar
 
-- Shaxsiy, ommaviy va a'zo bo'lgan repolarni kuzatadi (oxirgi yangilangan 100 tagacha).
-- `failure`, `timed_out` va `startup_failure` holatlari haqida xabar beradi.
-- AI tahlili: **sabab**, logdan **dalil** va tuzatish uchun **yechim**.
-- Xohlasangiz, muvaffaqiyatli run'lar ham tahlil qilinadi: nima bajarildi, qanday ogohlantirishlar bor.
-- Bir run haqida bir marta xabar beradi. Telegram'ga yuborilmasa, keyingi safar qayta urinadi.
-- Istalgan reponi qo'lda tahlil qilish mumkin.
+- App o'rnatilgan barcha repolar kuzatiladi, private'lar ham.
+- `failure`, `timed_out` va `startup_failure` haqida xabar beradi.
+- AI tahlili alohida xabar bo'lib keladi, asosiy xabarni kechiktirmaydi.
+- Xohlasangiz, muvaffaqiyatli run'lar ham tahlil qilinadi.
+- Istalgan reponi terminaldan qo'lda tahlil qilish mumkin.
 
-## 📨 Xabar namunasi
+## ⚡ Nega webhook
 
-```text
-🚨 GitHub Actions xatoligi!
+<p align="center"><img src="docs/compare.svg" alt="Oldingi jadval usuli va hozirgi webhook usuli taqqoslovi" width="770"></p>
 
-📁 Repo: username/my-project
-⚙️ Workflow: CI
-🌿 Branch: main
-👤 Muallif: username
-💬 Commit: update dependencies
-❌ Xato qismi: Job: test, Step: Kutubxonalarni o'rnatish
-🕒 Vaqt: 2026-01-15 10:30:00
+Avval GitHub Actions jadvali har 5 daqiqaga qo'yilgan edi, lekin GitHub rejali run'larni bir necha soatga kechiktirishi mumkin. Webhook'da bo'sh tekshiruvlar yo'q, shuning uchun API limiti ham deyarli sarflanmaydi.
 
-💡 AI tahlili:
-SABAB: requirement.txt nomli fayl topilmadi.
-DALIL: ERROR: Could not open requirements file: 'requirement.txt'
-YECHIM: pip buyrug'idagi fayl nomini requirements.txt qiling.
+## 🚀 O'rnatish
 
-🔗 Loglarni ochish
-```
+<p align="center"><img src="docs/setup.svg" alt="O'rnatishning besh qadami" width="770"></p>
 
-## ⚡ Tezkor xabar: Vercel webhook (tavsiya etiladi)
+### 1. Kalitlarni oling
 
-GitHub run tugashi bilan `api/webhook.py` ga xabar yuboradi. Xato xabari darhol, AI tahlili undan keyin alohida xabar bo'lib keladi.
-
-1. **Vercel:** [vercel.com/new](https://vercel.com/new) da shu reponi import qiling. Framework: **Other**.
-2. **Environment Variables:**
-
-| Nomi | Qiymati |
+| Nomi | Qayerdan olinadi |
 |---|---|
-| `GITHUB_TOKEN` | Fine-grained token: **All repositories**, `Actions: Read-only` |
-| `TELEGRAM_BOT_TOKEN` | Bot token |
-| `TELEGRAM_CHAT_ID` | Chat ID |
-| `GEMINI_API_KEY` | Gemini kaliti (ixtiyoriy) |
-| `WEBHOOK_SECRET` | O'zingiz yaratgan uzun tasodifiy satr |
-| `NOTIFY_ON_SUCCESS` | Ixtiyoriy, `true` yoki `false` |
+| `GITHUB_TOKEN` | [Fine-grained token](https://github.com/settings/personal-access-tokens/new): **All repositories**, `Actions: Read-only` |
+| `TELEGRAM_BOT_TOKEN` | [@BotFather](https://t.me/BotFather) → `/newbot`. Keyin o'z botingizga `/start` yuboring |
+| `TELEGRAM_CHAT_ID` | [@userinfobot](https://t.me/userinfobot) → `/start` |
+| `GEMINI_API_KEY` | [aistudio.google.com/apikey](https://aistudio.google.com/apikey). Ixtiyoriy: bo'lmasa AI tahlili kelmaydi |
+| `WEBHOOK_SECRET` | O'zingiz yaratasiz: `python -c "import secrets; print(secrets.token_hex(32))"` |
 
-3. **Deploy** qiling. `https://<loyiha>.vercel.app/api/webhook` sahifasi `ok` qaytarishi kerak.
-4. **GitHub App:** [github.com/settings/apps/new](https://github.com/settings/apps/new)
-   - Webhook URL: yuqoridagi manzil. Secret: `WEBHOOK_SECRET` bilan bir xil.
-   - Repository permissions: `Actions: Read-only`.
-   - Subscribe to events: **Workflow run**.
-   - Where can this app be installed: **Only on this account**.
-5. App sahifasida **Install App** → **All repositories**.
+Ixtiyoriy: `NOTIFY_ON_SUCCESS=true` (muvaffaqiyatli run'lar haqida ham xabar), `GEMINI_MODEL` (birinchi sinab ko'riladigan model).
 
-Yetkazilgan xabarlarni App sozlamalaridagi **Advanced → Recent Deliveries** da ko'rish va qayta yuborish mumkin.
+### 2. Vercel'ga joylang
 
-## 🚀 Qo'shimcha: GitHub Actions orqali qo'lda tekshirish
+Reponi fork qiling, so'ng [vercel.com/new](https://vercel.com/new) da import qiling. **Framework Preset: Other**, Build va Output sozlamalariga tegmang. Yuqoridagi qiymatlarni **Environment Variables** ga kiriting va **Deploy** bosing.
 
-### 1. Reponi nusxalang
+### 3. Manzilni tekshiring
 
-Fork qiling yoki fayllarni o'zingizning yangi repongizga push qiling. Private repo tavsiya etiladi. Fork'da **Actions** bo'limini alohida yoqish kerak.
+`https://<loyiha>.vercel.app/api/webhook` sahifasi `ok` qaytarishi kerak.
 
-### 2. Kalitlarni oling
+### 4. GitHub App yarating
 
-| Kalit | Qayerdan olinadi |
+[github.com/settings/apps/new](https://github.com/settings/apps/new):
+
+| Maydon | Qiymat |
 |---|---|
-| GitHub token | [github.com/settings/tokens](https://github.com/settings/tokens) → classic token, `repo` va `workflow` ruxsatlari |
-| Telegram bot token | [@BotFather](https://t.me/botfather) → `/newbot`. Keyin o'z botingizga `/start` yuboring |
-| Telegram chat ID | [@userinfobot](https://t.me/userinfobot) → `/start` |
-| Gemini API key (ixtiyoriy) | [aistudio.google.com](https://aistudio.google.com/) → **Get API Key** |
+| Webhook URL | `https://<loyiha>.vercel.app/api/webhook` |
+| Webhook secret | `WEBHOOK_SECRET` bilan aynan bir xil |
+| Repository permissions → Actions | **Read-only** |
+| Subscribe to events | **Workflow run** |
+| Where can this app be installed | **Only on this account** |
 
-### 3. Secret'larni qo'shing
+Private key kerak emas.
 
-**Settings → Secrets and variables → Actions → Secrets:**
+### 5. App'ni o'rnating
 
-| Nomi | Qiymati |
+**Install App** → **All repositories**. Keyin **Advanced → Recent Deliveries** da `ping` yashil bo'lishi kerak.
+
+## 🛠 Muammo bo'lsa
+
+| Belgi | Sabab va yechim |
 |---|---|
-| `MY_GITHUB_TOKEN` | GitHub token |
-| `TELEGRAM_BOT_TOKEN` | Bot token |
-| `TELEGRAM_CHAT_ID` | Chat ID |
-| `GEMINI_API_KEY` | Gemini kaliti. Bo'lmasa xabar AI tahlilisiz keladi |
+| `/api/webhook` 404 | Vercel boshqa branch'ni deploy qilgan. Production branch'ni tekshiring |
+| Delivery javobi `401` | GitHub App va Vercel'dagi secret bir xil emas |
+| Delivery javobi `500` | `WEBHOOK_SECRET` kiritilmagan. Kiritib, qayta deploy qiling |
+| Delivery javobi `502` | Telegram'ga yuborilmadi. Token va chat ID'ni tekshirib, **Redeliver** bosing |
+| Xabar bor, AI tahlili yo'q | `GEMINI_API_KEY` yoki GitHub token ruxsati, muddati. Vercel **Logs** ni ko'ring |
 
-**Variables** bo'limi (ixtiyoriy):
-
-| Nomi | Vazifasi |
-|---|---|
-| `NOTIFY_ON_SUCCESS` | `true` bo'lsa, muvaffaqiyatli run'lar haqida ham xabar keladi (Gemini so'rovlari ko'payadi) |
-| `GEMINI_MODEL` | Birinchi sinab ko'riladigan model |
-
-### 4. Ishga tushiring
-
-**Actions → GitHub Actions Workflow Monitor → Run workflow.**
-
-Jadval olib tashlangan: GitHub rejali run'larni bir necha soatga kechiktirishi mumkin edi.
-
-## 💻 Lokal ishlatish
+## 💻 Lokal va qo'lda ishlatish
 
 ```bash
 pip install -r requirements.txt
 cp .env.example .env      # keyin .env ichiga kalitlarni yozing
-python main.py
+python main.py            # barcha repolarning oxirgi run'ini tekshirish
+python main.py --analyze owner/repo          # bitta repo, natija terminalga
+python main.py --analyze owner/repo --send   # Telegram'ga ham yuborish
+python -m unittest discover -s tests         # testlar
 ```
 
-Lokalda GitHub token o'zgaruvchisi `GITHUB_TOKEN` deb nomlanadi. `.env` fayli `.gitignore` da, uni commit qilmang.
+`.env` fayli `.gitignore` da, uni commit qilmang.
 
-### Bitta reponi tahlil qilish
-
-```bash
-python main.py --analyze owner/repo          # oxirgi tugagan run, natija terminalga
-python main.py --analyze owner/repo --send   # Telegram'ga ham yuboradi
-```
-
-## 🧠 AI tahlili qanday ishlaydi
-
-1. Run'ning job va step holatlari hamda loglari olinadi.
-2. Logdan xato va ogohlantirish qatorlari, shuningdek oxirgi qismi ajratiladi.
-3. Token va parolga o'xshash qiymatlar yashiriladi.
-4. Gemini'ga yuboriladi: `gemini-3.5-flash`, javob bermasa `gemini-flash-lite-latest`, so'ng `gemini-flash-latest`.
-
-Javob bir daqiqa yoki undan ko'proq kutilishi mumkin.
+Actions orqali qo'lda tekshirish ham mumkin: **Actions → GitHub Actions Workflow Monitor → Run workflow**. Buning uchun repo **Secrets** ga `MY_GITHUB_TOKEN` (classic, `repo` va `workflow`), `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `GEMINI_API_KEY` qo'shiladi.
 
 ## ⚠️ Maxfiylik va cheklovlar
 
-- Log parchalari Google Gemini API'ga yuboriladi, **private repolarniki ham**. Maxfiy qiymatlarni yashirish to'liq kafolat bermaydi. Istamasangiz, `GEMINI_API_KEY` ni qo'ymang.
-- Actions logida private repo nomlari yashiriladi.
-- Qo'lda tekshiruvda har bir repoda faqat eng oxirgi run ko'riladi (webhook'da har bir run keladi). Ikki tekshiruv orasida yiqilib, ortidan boshqa run boshlangan bo'lsa, xato o'tib ketadi.
-- Birinchi ishga tushirishda repolardagi mavjud oxirgi xatolar haqida ham xabar keladi.
+- Log parchalari Google Gemini API'ga yuboriladi, **private repolarniki ham**. Token va parolga o'xshash qiymatlar yashiriladi, lekin bu to'liq kafolat emas.
+- Xabar faqat App o'rnatilgan repolardan keladi.
+- Xabardagi vaqt UTC bo'yicha.
+- Qo'lda tekshiruvda har bir repoda faqat eng oxirgi run ko'riladi.
 
 ## 📁 Loyiha tarkibi
 
 | Fayl | Vazifasi |
 |---|---|
-| `main.py` | Repolarni tekshirish va Telegram'ga xabar yuborish |
-| `ai.py` | Loglarni yig'ish va Gemini tahlili |
 | `api/webhook.py` | Vercel'dagi webhook qabul qiluvchi |
+| `main.py` | Telegram xabari va qo'lda tekshirish |
+| `ai.py` | Loglarni yig'ish va Gemini tahlili |
 | `vercel.json` | Vercel sozlamalari |
+| `tests/` | Webhook testlari |
 | `.github/workflows/monitor.yml` | Qo'lda ishga tushirish |
-| `.env.example` | Sozlamalar namunasi |
-| `requirements.txt` | Python kutubxonalari |
+| `docs/` | README sxemalari |
