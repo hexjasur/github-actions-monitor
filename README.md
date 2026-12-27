@@ -32,7 +32,33 @@ YECHIM: pip buyrug'idagi fayl nomini requirements.txt qiling.
 🔗 Loglarni ochish
 ```
 
-## 🚀 O'rnatish (GitHub Actions orqali)
+## ⚡ Tezkor xabar: Vercel webhook (tavsiya etiladi)
+
+GitHub run tugashi bilan `api/webhook.py` ga xabar yuboradi. Xato xabari darhol, AI tahlili undan keyin alohida xabar bo'lib keladi.
+
+1. **Vercel:** [vercel.com/new](https://vercel.com/new) da shu reponi import qiling. Framework: **Other**.
+2. **Environment Variables:**
+
+| Nomi | Qiymati |
+|---|---|
+| `GITHUB_TOKEN` | Fine-grained token: **All repositories**, `Actions: Read-only` |
+| `TELEGRAM_BOT_TOKEN` | Bot token |
+| `TELEGRAM_CHAT_ID` | Chat ID |
+| `GEMINI_API_KEY` | Gemini kaliti (ixtiyoriy) |
+| `WEBHOOK_SECRET` | O'zingiz yaratgan uzun tasodifiy satr |
+| `NOTIFY_ON_SUCCESS` | Ixtiyoriy, `true` yoki `false` |
+
+3. **Deploy** qiling. `https://<loyiha>.vercel.app/api/webhook` sahifasi `ok` qaytarishi kerak.
+4. **GitHub App:** [github.com/settings/apps/new](https://github.com/settings/apps/new)
+   - Webhook URL: yuqoridagi manzil. Secret: `WEBHOOK_SECRET` bilan bir xil.
+   - Repository permissions: `Actions: Read-only`.
+   - Subscribe to events: **Workflow run**.
+   - Where can this app be installed: **Only on this account**.
+5. App sahifasida **Install App** → **All repositories**.
+
+Yetkazilgan xabarlarni App sozlamalaridagi **Advanced → Recent Deliveries** da ko'rish va qayta yuborish mumkin.
+
+## 🚀 Qo'shimcha: GitHub Actions orqali qo'lda tekshirish
 
 ### 1. Reponi nusxalang
 
@@ -67,9 +93,9 @@ Fork qiling yoki fayllarni o'zingizning yangi repongizga push qiling. Private re
 
 ### 4. Ishga tushiring
 
-**Actions → GitHub Actions Workflow Monitor → Run workflow.** Keyin u jadval bo'yicha o'zi ishlaydi.
+**Actions → GitHub Actions Workflow Monitor → Run workflow.**
 
-Jadval har 5 daqiqaga qo'yilgan, lekin GitHub rejali run'larni kechiktiradi yoki o'tkazib yuboradi. Amalda oraliq bir necha soat bo'lishi mumkin. Tezroq natija kerak bo'lsa, qo'lda ishga tushiring.
+Jadval olib tashlangan: GitHub rejali run'larni bir necha soatga kechiktirishi mumkin edi.
 
 ## 💻 Lokal ishlatish
 
@@ -101,7 +127,7 @@ Javob bir daqiqa yoki undan ko'proq kutilishi mumkin.
 
 - Log parchalari Google Gemini API'ga yuboriladi, **private repolarniki ham**. Maxfiy qiymatlarni yashirish to'liq kafolat bermaydi. Istamasangiz, `GEMINI_API_KEY` ni qo'ymang.
 - Actions logida private repo nomlari yashiriladi.
-- Har bir repoda faqat eng oxirgi run tekshiriladi. Ikki tekshiruv orasida yiqilib, ortidan boshqa run boshlangan bo'lsa, xato o'tib ketadi.
+- Qo'lda tekshiruvda har bir repoda faqat eng oxirgi run ko'riladi (webhook'da har bir run keladi). Ikki tekshiruv orasida yiqilib, ortidan boshqa run boshlangan bo'lsa, xato o'tib ketadi.
 - Birinchi ishga tushirishda repolardagi mavjud oxirgi xatolar haqida ham xabar keladi.
 
 ## 📁 Loyiha tarkibi
@@ -110,6 +136,8 @@ Javob bir daqiqa yoki undan ko'proq kutilishi mumkin.
 |---|---|
 | `main.py` | Repolarni tekshirish va Telegram'ga xabar yuborish |
 | `ai.py` | Loglarni yig'ish va Gemini tahlili |
-| `.github/workflows/monitor.yml` | Jadval bo'yicha ishga tushirish |
+| `api/webhook.py` | Vercel'dagi webhook qabul qiluvchi |
+| `vercel.json` | Vercel sozlamalari |
+| `.github/workflows/monitor.yml` | Qo'lda ishga tushirish |
 | `.env.example` | Sozlamalar namunasi |
 | `requirements.txt` | Python kutubxonalari |

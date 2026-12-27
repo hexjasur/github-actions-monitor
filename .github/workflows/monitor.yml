@@ -1,16 +1,19 @@
 name: GitHub Actions Workflow Monitor
 
 on:
-  schedule:
-    # Har 5 daqiqada bir marta avtomatik tekshiradi
-    - cron: '*/5 * * * *'
-  # GitHub panelidan qo'lda "Run workflow" bosib tekshirish imkoniyati
+  # Avtomatik xabarlar webhook orqali keladi (api/webhook.py).
+  # Bu workflow zaxira sifatida qo'lda ishga tushiriladi.
   workflow_dispatch:
+
+concurrency:
+  group: workflow-monitor
+  cancel-in-progress: false
 
 jobs:
   monitor:
     name: Check All Repos Workflows
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Reponi yuklab olish

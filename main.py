@@ -34,6 +34,16 @@ def get_headers():
         "X-GitHub-Api-Version": "2022-11-28"
     }
 
+def is_rate_limited(res) -> bool:
+    """GitHub API so'rov limiti tugaganmi."""
+    if res.status_code == 429:
+        return True
+    return res.status_code == 403 and (
+        res.headers.get("x-ratelimit-remaining") == "0" or "retry-after" in res.headers
+    )
+
+RATE_LIMIT_TEXT = "⚠️ <b>GitHub API limiti tugadi.</b> Tekshiruv to'liq bajarilmadi, keyinroq qayta urinib ko'ring."
+
 def send_telegram(text: str) -> bool:
     """Telegramga HTML formatida xabar yuborish."""
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
@@ -89,6 +99,8 @@ def get_failed_step_details(repo_full_name: str, run_id: int) -> str:
                         if step.get("conclusion") == "failure":
                             return f"Job: {job_name}, Step: {step.get('name')}"
                     return f"Job: {job_name}"
+        elif is_rate_limited(res):
+            return "Aniqlanmadi (GitHub API limiti tugagan)"
     except Exception:
         pass
     return "Noma'lum qadam"
@@ -163,6 +175,11 @@ def run_agent():
         print(f"GitHub API bilan bog'lanishda xato: {e}")
         return
 
+    if is_rate_limited(repos_res):
+        print("[XATO] GitHub API limiti tugadi.")
+        send_telegram(RATE_LIMIT_TEXT)
+        return
+
     if repos_res.status_code != 200:
         print(f"GitHub API xatosi ({repos_res.status_code}): {repos_res.text}")
         return
@@ -179,6 +196,10 @@ def run_agent():
         runs_url = f"https://api.github.com/repos/{repo_full_name}/actions/runs?per_page=3"
         try:
             runs_res = requests.get(runs_url, headers=headers, timeout=15)
+            if is_rate_limited(runs_res):
+                print("[XATO] GitHub API limiti tugadi.")
+                send_telegram(RATE_LIMIT_TEXT)
+                break
             if runs_res.status_code != 200:
                 continue
             own_run = os.getenv("GITHUB_RUN_ID", "")
